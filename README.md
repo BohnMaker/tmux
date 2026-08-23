@@ -4,7 +4,7 @@
 </p>
 
 <p align="center">
-  <img alt="tmux" src="https://img.shields.io/badge/tmux-3.3%2B-brightgreen" />
+  <img alt="tmux" src="https://img.shields.io/badge/tmux-3.6%2B-brightgreen" />
   <img alt="platform" src="https://img.shields.io/badge/platform-macOS%20%2F%20Linux-lightgrey" />
   <img alt="license" src="https://img.shields.io/badge/license-MIT-blue" />
 </p>
@@ -100,7 +100,7 @@ theniceboy 的 `.config` 是一整套完整的桌面 Linux 配置（窗口管理
 
 | 依赖 | 用途 | 安装 |
 |---|---|---|
-| `tmux` 3.3+ | 本体 | `brew install tmux` |
+| `tmux` 3.6+（建议 3.7+） | 本体 | `brew install tmux` |
 | `tpm` | 插件管理器 | `git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm` |
 | `bash` | 几乎所有脚本 | macOS 自带 3.2，建议 `brew install bash` |
 | `python3` | 会话管理/内存监控脚本 | macOS 自带 |
