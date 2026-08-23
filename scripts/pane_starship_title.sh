@@ -32,7 +32,7 @@ strip_wrappers() {
 run_starship() {
   local prompt_width cfg
   prompt_width="${1:-$width}"
-  cfg="${STARSHIP_TMUX_CONFIG:-$HOME/.config/starship-tmux.toml}"
+  cfg="${STARSHIP_TMUX_CONFIG:-$HOME/.config/tmux/starship-tmux.toml}"
   STARSHIP_LOG=error STARSHIP_CONFIG="$cfg" \
     starship prompt --terminal-width "$prompt_width" | strip_wrappers | tr -d '\n'
 }
