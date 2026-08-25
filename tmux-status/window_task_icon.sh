@@ -20,24 +20,6 @@ has_fail=0
 question_pane=$(tmux list-panes -t "$window_id" -F '#{@op_question_pending}' 2>/dev/null | grep -F -m1 -x '1' || true)
 [[ -n "$question_pane" ]] && has_question=1
 
-CACHE_FILE="/tmp/tmux-tracker-cache.json"
-if [[ -f "$CACHE_FILE" ]]; then
-  state=$(cat "$CACHE_FILE" 2>/dev/null || true)
-  if [[ -n "$state" ]]; then
-    result=$(echo "$state" | jq -r --arg wid "$window_id" '
-      .tasks // []
-      | map(select(.window_id == $wid))
-      | if any(.status == "completed" and .acknowledged != true) then "waiting"
-        elif any(.status == "in_progress") then "in_progress"
-        else empty end
-    ' 2>/dev/null || true)
-    case "$result" in
-      waiting) has_bell=1 ;;
-      in_progress) has_watch=1 ;;
-    esac
-  fi
-fi
-
 if (( has_question )); then
   printf '❓'
 elif (( has_fail )); then

@@ -56,7 +56,7 @@ kill_opencode_on_tty() {
   tty_name="${pane_tty#/dev/}"
   while IFS= read -r pid; do
     [[ -n "$pid" ]] && pids+=("$pid")
-  done < <(ps -t "$tty_name" -o pid= -o args= 2>/dev/null | awk '/\/opt\/homebrew\/bin\/opencode|\/opt\/homebrew\/lib\/node_modules\/opencode-ai\/bin\/\.opencode|opencode-darwin-arm64\/bin\/opencode/ { print $1 }')
+  done < <(ps -t "$tty_name" -o pid= -o args= 2>/dev/null | awk '/\/\.opencode\/bin\/opencode|\/opt\/homebrew\/bin\/opencode|\/opt\/homebrew\/lib\/node_modules\/opencode-ai\/bin\/\.opencode|opencode-darwin-arm64\/bin\/opencode|node_modules\/opencode-ai\/bin\/opencode/ { print $1 }')
 
   if [[ ${#pids[@]} -eq 0 ]]; then
     return 0

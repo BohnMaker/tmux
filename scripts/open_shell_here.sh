@@ -10,7 +10,7 @@ if [[ -z "$target_path" || ! -d "$target_path" ]]; then
   target_path="$HOME"
 fi
 
-printf -v start_cmd 'cd %q && exec ${SHELL:-/bin/zsh} -l' "$target_path"
+printf -v start_cmd 'cd %q && exec ${SHELL:-/bin/bash} -l' "$target_path"
 
 case "$mode" in
   split)

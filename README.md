@@ -244,6 +244,20 @@ tmux
 - 依赖版本：`jq 1.7+`、`fzf 0.5x+`、`starship 1.21+`、`go 1.25+`
 - 原作者环境为 **Linux + i3**；本仓库保持跨平台兼容，但 macOS 是主要测试平台
 
+## VENTUNO Q（Linux 板）适配说明（`ventuno-q` 分支）
+
+本分支把配置适配到了 **Arduino VENTUNO Q**（Linux，Ubuntu，默认 shell 为 bash）：
+
+- **默认 shell**：`set -g default-shell /bin/bash`；`open_shell_here.sh` / `new_session.sh` / `layout_builder.sh` 的 fallback 从 `/bin/zsh` 改为 `/bin/bash`
+- **tmux 3.4 兼容**：`pane-scrollbars`（tmux ≥ 3.5）用 `if-shell` 版本判断，旧版自动跳过
+- **agent-tracker 已移除**：板子无 `go`/`brew`，从插件列表、绑定、hooks、状态栏脚本中整体去除；`status` 回到单行；删除 `goal_pick_*`、`open_agent_palette`、`restore_agent_tracker_mapping`、`right.sh`/`session_task_icon`/`tracker_cache` 等死脚本
+- **opencode 路径**：`restart_opencode_pane.sh` 增加 Linux 下的 `~/.opencode/bin/opencode` 匹配（原先只匹配 macOS Homebrew 路径）
+- **插件**：仅保留 `tmux-resurrect` + `tmux-continuum`；TPM 安装后由 `TMUX_PLUGIN_MANAGER_PATH`（默认 `~/.config/tmux/plugins/`）管理
+- **剪贴板**：`copy_to_clipboard.sh` / `paste_from_clipboard.sh` 已内置 Linux 回退（`wl-copy`/`xclip`/`xsel`），板子无 X/Wayland 时退化为 tmux 缓冲区
+- **状态栏**：无 starship 时 `pane_starship_title.sh` 自动使用 fallback（`<cmd> — <dir>`）；右侧简化为时钟 + continuum 保存指示
+
+> 注意：板子网络访问 GitHub HTTPS 受限，本机已配置 `git config --global url.git@github.com:.insteadOf https://github.com/`（含 `https://git::@github.com/`）使 TPM/git 走 SSH。
+
 > 提示：macOS 上 `Alt/Option` 键默认不触发 `Alt+字母`，需要把终端（iTerm2/kitty）的 `Option` 键设置为 **`+Esc`**（iTerm2：Preferences → Keys → ⌥ 设为 Esc+）。
 
 ## 原作者致谢
@@ -260,13 +274,12 @@ theniceboy 的 `.config` 是一套完整的 Linux 桌面工作流（i3、zsh、v
 **Q：为什么前缀不是 `C-b`？**
 原配置把 `C-b` 解绑，改成了 `C-s`，并把日常操作改为免前缀。`C-s` 在终端里默认是「冻结输出」（XOFF），tmux 捕获了它所以无冲突；但如果你的 shell 或远端有 XOFF 依赖，请注意。
 
-**Q：agent-tracker 是什么？装不上怎么办？**
-它是在 tmux 里跟踪 AI agent 任务进度的工具（本配置刚需）。TPM 会尝试自动编译安装；如果新机器没有 `go`/`brew`，它会被跳过，tmux 依然能正常用，只是状态栏没有任务图标。手动安装见 [agent-tracker 仓库](https://github.com/BohnChen/agent-tracker)。
+**Q：agent-tracker 是什么？**
+它是在 tmux 里跟踪 AI agent 任务进度的工具（原配置刚需）。TPM 会尝试自动编译安装；如果新机器没有 `go`/`brew`，它会被跳过，tmux 依然能正常用，只是状态栏没有任务图标。`ventuno-q` 分支已将其整体移除。手动安装见 [agent-tracker 仓库](https://github.com/BohnChen/agent-tracker)。
 
 **Q：如何卸载？**
 ```bash
-brew services stop agent-tracker-server 2>/dev/null
-rm -rf ~/.config/tmux ~/.tmux/plugins
+rm -rf ~/.config/tmux ~/.tmux/plugins ~/.config/agent-tracker
 ```
 
 **Q：插件更新？**

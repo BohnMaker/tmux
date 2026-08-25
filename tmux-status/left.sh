@@ -58,14 +58,6 @@ if [[ -z "$sessions" ]]; then
   exit 0
 fi
 
-"$HOME/.config/tmux/tmux-status/tracker_cache.sh" 2>/dev/null || true
-
-CACHE_FILE="/tmp/tmux-tracker-cache.json"
-tracker_state=""
-if [[ -f "$CACHE_FILE" ]]; then
-  tracker_state=$(cat "$CACHE_FILE" 2>/dev/null || true)
-fi
-
 question_state=$(tmux list-panes -a -F '#{session_id}::#{@op_question_pending}' 2>/dev/null || true)
 
 get_session_icon() {
@@ -87,21 +79,6 @@ get_session_icon() {
   local watching_win
   watching_win=$(tmux list-windows -t "$sid" -F '#{@watching}' 2>/dev/null | grep -m1 '^1$' || true)
   [[ -n "$watching_win" ]] && has_watch=1
-
-  if [[ -n "$tracker_state" ]]; then
-    local result
-    result=$(echo "$tracker_state" | jq -r --arg sid "$sid" '
-      .tasks // []
-      | map(select(.session_id == $sid))
-      | if any(.status == "completed" and .acknowledged != true) then "waiting"
-        elif any(.status == "in_progress") then "in_progress"
-        else empty end
-    ' 2>/dev/null || true)
-    case "$result" in
-      waiting) has_bell=1 ;;
-      in_progress) has_watch=1 ;;
-    esac
-  fi
 
   if (( has_question )); then
     printf '❓'
