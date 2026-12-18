@@ -126,7 +126,7 @@ brew install tmux
 git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 
 # 2. 克隆本仓库到 ~/.config/tmux（无需任何 GitHub 密钥）
-git clone https://github.com/BohnChen/tmux.git ~/.config/tmux
+git clone https://github.com/BohnMaker/tmux.git ~/.config/tmux
 
 # 3. 启动 tmux
 tmux
@@ -261,7 +261,7 @@ theniceboy 的 `.config` 是一套完整的 Linux 桌面工作流（i3、zsh、v
 原配置把 `C-b` 解绑，改成了 `C-s`，并把日常操作改为免前缀。`C-s` 在终端里默认是「冻结输出」（XOFF），tmux 捕获了它所以无冲突；但如果你的 shell 或远端有 XOFF 依赖，请注意。
 
 **Q：agent-tracker 是什么？装不上怎么办？**
-它是在 tmux 里跟踪 AI agent 任务进度的工具（本配置刚需）。TPM 会尝试自动编译安装；如果新机器没有 `go`/`brew`，它会被跳过，tmux 依然能正常用，只是状态栏没有任务图标。手动安装见 [agent-tracker 仓库](https://github.com/BohnChen/agent-tracker)。
+它是在 tmux 里跟踪 AI agent 任务进度的工具（本配置刚需）。TPM 会尝试自动编译安装；如果新机器没有 `go`/`brew`，它会被跳过，tmux 依然能正常用，只是状态栏没有任务图标。手动安装见 [agent-tracker 仓库](https://github.com/BohnMaker/agent-tracker)。
 
 **Q：如何卸载？**
 ```bash
